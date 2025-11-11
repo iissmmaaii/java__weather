@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Dashboard</title>
+    <meta http-equiv="refresh" content="3">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background: #f3f4f6; text-align: center; margin-top: 50px; }
+        h1 { color: #0077b6; }
+        .card { background: white; display: inline-block; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px #ccc; margin: 10px; width: 250px; }
+        button { background: #0077b6; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-top: 20px; }
+        button:hover { background: #005f8a; }
+    </style>
+</head>
+<body>
+<h1> Weather Dashboard</h1>
+
+<div class="card">
+    <h3>Temperature</h3>
+    <p th:text="${stats != null ? stats.avgTemperature : '—'} + ' °C'"></p>
+</div>
+<div class="card">
+    <h3>Humidity</h3>
+    <p th:text="${stats != null ? stats.avgHumidity : '—'} + ' %'"></p>
+</div>
+<div class="card">
+    <h3>Pressure</h3>
+    <p th:text="${stats != null ? stats.avgPressure : '—'} + ' hPa'"></p>
+</div>
+<div class="card">
+    <h3>Samples Count</h3>
+    <p th:text="${stats != null ? stats.samplesCount : '—'}"></p>
+</div>
+
+<form th:action="@{/report}" method="get">
+    <button type="submit">احصل على تقرير يدوي الآن</button>
+</form>
+
+</body>
+</html>
